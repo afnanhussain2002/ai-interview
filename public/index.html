@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F-1 Mock Visa Interview</title>
+<style>
+  :root {
+    --bg: #f7f6f2;
+    --ink: #1c1c1a;
+    --muted: #5d5d58;
+    --line: #cfcdc4;
+    --field: #ffffff;
+    --bad: #8a2a1e;
+    --focus: #1c1c1a;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-text-size-adjust: 100%;
+  }
+  main { max-width: 720px; margin: 0 auto; padding: 16px 12px 48px; }
+  h1 { font-size: 20px; font-weight: 600; margin: 0 0 4px; }
+  h2 { font-size: 16px; font-weight: 600; margin: 24px 0 8px; }
+  p { margin: 0 0 8px; }
+  .muted { color: var(--muted); font-size: 14px; }
+  .hide { display: none !important; }
+
+  .disclaimer {
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--ink);
+    padding: 8px 10px;
+    margin: 12px 0 20px;
+    font-size: 14px;
+    background: var(--field);
+  }
+
+  fieldset {
+    border: 1px solid var(--line);
+    padding: 10px 12px 4px;
+    margin: 0 0 14px;
+    min-width: 0;
+  }
+  legend { font-weight: 600; padding: 0 4px; }
+  .row { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 10px; }
+  @media (min-width: 520px) { .row.two { grid-template-columns: 1fr 1fr; } }
+  label { display: block; font-size: 14px; margin-bottom: 3px; }
+  label .hint { color: var(--muted); font-weight: normal; }
+  input[type=text], input[type=number], select, textarea {
+    width: 100%;
+    font: inherit;
+    padding: 8px 10px;
+    border: 1px solid var(--line);
+    background: var(--field);
+    color: var(--ink);
+    border-radius: 2px;
+    min-height: 40px;
+  }
+  textarea { min-height: 64px; resize: vertical; }
+  input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible, a:focus-visible, summary:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+  .check { display: flex; gap: 8px; align-items: center; font-size: 14px; min-height: 40px; }
+  .check input { width: 20px; height: 20px; margin: 0; }
+
+  button {
+    font: inherit;
+    font-weight: 600;
+    padding: 12px 18px;
+    background: var(--ink);
+    color: var(--bg);
+    border: 1px solid var(--ink);
+    border-radius: 2px;
+    cursor: pointer;
+    min-height: 44px;
+    width: 100%;
+  }
+  button.secondary { background: var(--field); color: var(--ink); }
+  button[disabled] { opacity: .55; cursor: wait; }
+  @media (min-width: 520px) { button { width: auto; } }
+
+  .error {
+    border: 1px solid var(--bad);
+    color: var(--bad);
+    background: #fff;
+    padding: 10px 12px;
+    margin: 12px 0;
+    font-size: 14px;
+    white-space: pre-wrap;
+  }
+  .status { font-size: 14px; color: var(--muted); margin: 8px 0; }
+
+  .frame-wrap { position: relative; width: 100%; aspect-ratio: 4 / 3; max-height: 70vh; border: 1px solid var(--line); background: #000; }
+  @media (min-width: 720px) { .frame-wrap { aspect-ratio: 16 / 9; } }
+  iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; align-items: center; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 8px 0 12px; }
+  th, td { text-align: left; border-bottom: 1px solid var(--line); padding: 6px 4px; vertical-align: top; }
+  th { font-weight: 600; white-space: nowrap; }
+  td.score { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .verdict { font-size: 18px; font-weight: 600; margin: 8px 0; }
+  .fix { border: 1px solid var(--line); background: var(--field); padding: 10px 12px; margin: 0 0 10px; font-size: 14px; }
+  .fix .q { font-weight: 600; }
+  .fix .lbl { color: var(--muted); }
+  .transcript { border: 1px solid var(--line); background: var(--field); padding: 8px 10px; font-size: 14px; max-height: 320px; overflow: auto; }
+  .transcript .t { margin: 0 0 6px; }
+  .transcript .who { font-weight: 600; }
+  pre { background: var(--field); border: 1px solid var(--line); padding: 10px; overflow-x: auto; font-size: 12px; margin: 0; }
+  details summary { cursor: pointer; font-size: 14px; margin: 8px 0; }
+  ul { padding-left: 20px; margin: 4px 0 8px; }
+  code { font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>F-1 Mock Visa Interview</h1>
+  <p class="muted">Fill in your DS-160 / I-20 details. An AI consular officer will video-call you and interrogate your file for up to five minutes. You then get a scored breakdown.</p>
+
+  <!-- ============================ 1. FORM ============================ -->
+  <section id="sec-form">
+    <p class="disclaimer" role="note">Practice only. Not affiliated with the US Embassy, the Department of State, or any government body. Scores do not predict real visa outcomes.</p>
+
+    <form id="intake" novalidate>
+      <fieldset>
+        <legend>Applicant</legend>
+        <div class="row">
+          <div><label for="fullName">Full name</label><input id="fullName" name="fullName" type="text" autocomplete="name" required></div>
+        </div>
+        <div class="row two">
+          <div><label for="undergradInstitution">Undergraduate institution</label><input id="undergradInstitution" name="undergradInstitution" type="text"></div>
+          <div><label for="cgpa">CGPA <span class="hint">(out of 4.0)</span></label><input id="cgpa" name="cgpa" type="number" step="0.01" min="0" max="4" inputmode="decimal"></div>
+        </div>
+        <div class="row two">
+          <div><label for="gapYears">Years since graduation</label><input id="gapYears" name="gapYears" type="number" min="0" max="30" inputmode="numeric"></div>
+          <div><label for="testScores">Test scores <span class="hint">(IELTS / GRE / TOEFL)</span></label><input id="testScores" name="testScores" type="text"></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Study plan</legend>
+        <div class="row">
+          <div><label for="university">University</label><input id="university" name="university" type="text" required></div>
+        </div>
+        <div class="row two">
+          <div><label for="degreeLevel">Degree level</label>
+            <select id="degreeLevel" name="degreeLevel">
+              <option>MS</option><option>PhD</option><option>BS</option><option>MBA</option><option>Other</option>
+            </select></div>
+          <div><label for="program">Program</label><input id="program" name="program" type="text" required></div>
+        </div>
+        <div class="row two">
+          <div><label for="i20Amount">I-20 amount per year <span class="hint">(USD)</span></label><input id="i20Amount" name="i20Amount" type="number" min="1" step="1" inputmode="numeric" required></div>
+        </div>
+        <div class="row">
+          <div><label for="postGradPlan">Plan after graduation <span class="hint">(job title, employer, city, salary)</span></label><textarea id="postGradPlan" name="postGradPlan"></textarea></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Finances <span class="hint" style="font-weight:normal">(amounts in lakh BDT)</span></legend>
+        <div class="row two">
+          <div><label for="sponsorName">Sponsor name</label><input id="sponsorName" name="sponsorName" type="text"></div>
+          <div><label for="sponsorRelation">Relation to you</label><input id="sponsorRelation" name="sponsorRelation" type="text" placeholder="Father"></div>
+        </div>
+        <div class="row">
+          <div><label for="sponsorOccupation">Sponsor occupation</label><input id="sponsorOccupation" name="sponsorOccupation" type="text"></div>
+        </div>
+        <div class="row two">
+          <div><label for="sponsorIncomeLakh">Sponsor annual income <span class="hint">(lakh)</span></label><input id="sponsorIncomeLakh" name="sponsorIncomeLakh" type="number" min="0" step="0.5" inputmode="decimal" required></div>
+          <div><label for="bankBalanceLakh">Bank balance shown <span class="hint">(lakh)</span></label><input id="bankBalanceLakh" name="bankBalanceLakh" type="number" min="0" step="0.5" inputmode="decimal"></div>
+        </div>
+        <div class="row">
+          <div><label for="fundingSource">Primary funding source</label>
+            <select id="fundingSource" name="fundingSource">
+              <option value="parents_income">Parents' income</option>
+              <option value="savings">Savings</option>
+              <option value="land_sale">Land sale</option>
+              <option value="loan">Loan</option>
+              <option value="scholarship">Scholarship</option>
+            </select></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>History</legend>
+        <div class="row">
+          <div class="check"><input id="relativesInUsa" name="relativesInUsa" type="checkbox"><label for="relativesInUsa" style="margin:0">I have relatives in the USA</label></div>
+        </div>
+        <div class="row" id="relativesDetailRow">
+          <div><label for="relativesDetail">Who, where, and their status</label><input id="relativesDetail" name="relativesDetail" type="text" placeholder="Uncle in New York, green card"></div>
+        </div>
+        <div class="row two">
+          <div><label for="previousRefusals">Previous US visa refusals</label><input id="previousRefusals" name="previousRefusals" type="number" min="0" max="10" inputmode="numeric"></div>
+        </div>
+      </fieldset>
+
+      <div id="form-error" class="error hide" role="alert"></div>
+      <button id="start" type="submit">Start the interview</button>
+      <p class="muted" style="margin-top:8px">Your browser will ask for camera and microphone. The call ends automatically at 5 minutes.</p>
+    </form>
+  </section>
+
+  <!-- ============================ 2. CALL ============================ -->
+  <section id="sec-call" class="hide">
+    <p class="status" id="call-status">Connecting to the officer… allow camera and microphone when asked.</p>
+    <div class="frame-wrap">
+      <iframe id="call-frame" title="Video call with the consular officer" allow="camera; microphone; autoplay; display-capture; fullscreen" allowfullscreen></iframe>
+    </div>
+    <div class="toolbar">
+      <button id="finish" type="button">I'm finished</button>
+      <a id="open-new-tab" href="#" target="_blank" rel="noopener" class="muted">Open the call in a new tab</a>
+    </div>
+    <details>
+      <summary>What the officer was told to press on</summary>
+      <ol id="flags-list"></ol>
+    </details>
+  </section>
+
+  <!-- ============================ 3. RESULT ============================ -->
+  <section id="sec-result" class="hide">
+    <p class="disclaimer" role="note">Practice only. Not affiliated with the US Embassy, the Department of State, or any government body. Scores do not predict real visa outcomes.</p>
+
+    <p class="status" id="result-status">Waiting for the transcript…</p>
+    <div id="result-error" class="error hide" role="alert"></div>
+
+    <div id="score-block" class="hide">
+      <div class="verdict" id="verdict"></div>
+      <p class="muted" id="score-meta"></p>
+      <table aria-label="Scores by dimension">
+        <thead><tr><th>Dimension</th><th>Score</th><th>Why</th></tr></thead>
+        <tbody id="dims"></tbody>
+      </table>
+      <h2>Unresolved weak points</h2>
+      <ul id="unresolved"></ul>
+      <h2>Fix these</h2>
+      <div id="fixes"></div>
+    </div>
+
+    <div id="transcript-block" class="hide">
+      <h2>Transcript</h2>
+      <div class="transcript" id="transcript"></div>
+    </div>
+
+    <details style="margin-top:12px">
+      <summary>Raw session JSON</summary>
+      <pre id="raw"></pre>
+    </details>
+
+    <div class="toolbar" style="margin-top:16px">
+      <button id="again" type="button" class="secondary">Start another interview</button>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  // Deliberately weak sample applicant — triggers four flags so the first run
+  // demonstrates targeting immediately.
+  var SAMPLE = {
+    fullName: 'Tanvir Ahmed', undergradInstitution: 'BUET', cgpa: 3.21, gapYears: 2, testScores: 'IELTS 7.0',
+    university: 'Arizona State University', degreeLevel: 'MS', program: 'Computer Science', i20Amount: 42000,
+    postGradPlan: 'Work in software.',
+    sponsorName: 'Md. Rafiqul Ahmed', sponsorRelation: 'Father', sponsorOccupation: 'Garments factory supervisor',
+    sponsorIncomeLakh: 9, bankBalanceLakh: 18, fundingSource: 'parents_income',
+    relativesInUsa: false, relativesDetail: '', previousRefusals: 0
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var sections = { form: $('sec-form'), call: $('sec-call'), result: $('sec-result') };
+  var form = $('intake');
+  var state = { id: null, pollTimer: null, lastStatus: null };
+
+  function show(name) {
+    Object.keys(sections).forEach(function (k) { sections[k].classList.toggle('hide', k !== name); });
+    window.scrollTo(0, 0);
+  }
+  function setError(el, msg) { el.textContent = msg || ''; el.classList.toggle('hide', !msg); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+  // ---- prefill -----------------------------------------------------------
+  Object.keys(SAMPLE).forEach(function (k) {
+    var el = form.elements[k];
+    if (!el) return;
+    if (el.type === 'checkbox') el.checked = !!SAMPLE[k]; else el.value = SAMPLE[k];
+  });
+  function toggleRelatives() { $('relativesDetailRow').classList.toggle('hide', !$('relativesInUsa').checked); }
+  $('relativesInUsa').addEventListener('change', toggleRelatives);
+  toggleRelatives();
+
+  function readForm() {
+    var out = {};
+    Array.prototype.forEach.call(form.elements, function (el) {
+      if (!el.name) return;
+      if (el.type === 'checkbox') out[el.name] = el.checked;
+      else if (el.type === 'number') out[el.name] = el.value === '' ? '' : Number(el.value);
+      else out[el.name] = el.value.trim();
+    });
+    return out;
+  }
+
+  // ---- 1. form -> call ---------------------------------------------------
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    setError($('form-error'), '');
+    var data = readForm();
+    var missing = ['fullName', 'university', 'program', 'i20Amount', 'sponsorIncomeLakh'].filter(function (k) { return data[k] === '' || data[k] == null; });
+    if (missing.length) {
+      setError($('form-error'), 'Please fill in: ' + missing.join(', ') + '.');
+      form.elements[missing[0]].focus();
+      return;
+    }
+    var btn = $('start');
+    btn.disabled = true; btn.textContent = 'Starting…';
+
+    fetch('/api/interviews', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, status: r.status, body: j }; }); })
+      .then(function (res) {
+        if (!res.ok) {
+          var detail = res.body && res.body.detail ? '\n\nServer said: ' + (typeof res.body.detail === 'string' ? res.body.detail : JSON.stringify(res.body.detail)) : '';
+          throw new Error((res.body && res.body.error) || ('Server returned HTTP ' + res.status + '.') + detail);
+        }
+        state.id = res.body.id;
+        $('call-frame').src = res.body.conversationUrl;
+        $('open-new-tab').href = res.body.conversationUrl;
+        $('flags-list').innerHTML = (res.body.flags || []).map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('');
+        $('call-status').textContent = res.body.webhookConfigured
+          ? 'The officer is joining. Allow camera and microphone. The call ends automatically at 5 minutes.'
+          : 'The officer is joining. Allow camera and microphone. Note: PUBLIC_URL is not set on the server, so no transcript or score will arrive after this call — set it (ngrok) to enable scoring.';
+        show('call');
+      })
+      .catch(function (err) {
+        var msg = err.message || String(err);
+        if (/Failed to fetch|NetworkError/i.test(msg)) msg = 'Could not reach the server. Is `npm start` running, and are you opening this page from that server (not as a local file)?';
+        setError($('form-error'), msg + '\n\nWhat to check: the server terminal for the error, then .env (TAVUS_API_KEY, TAVUS_FACE_ID, TAVUS_PAL_ID), then that your Tavus account has credit.');
+      })
+      .finally(function () { btn.disabled = false; btn.textContent = 'Start the interview'; });
+  });
+
+  // ---- 2. call -> result -------------------------------------------------
+  $('finish').addEventListener('click', function () {
+    $('call-frame').src = 'about:blank';           // releases camera + mic
+    if (state.id) fetch('/api/interviews/' + encodeURIComponent(state.id) + '/end', { method: 'POST' }).catch(function () {});
+    startResult();
+  });
+
+  function startResult() {
+    show('result');
+    setError($('result-error'), '');
+    $('score-block').classList.add('hide');
+    $('transcript-block').classList.add('hide');
+    $('result-status').textContent = 'Waiting for the transcript… (Tavus sends it about a minute after the call ends)';
+    poll();
+  }
+
+  function poll() {
+    if (!state.id) return;
+    fetch('/api/interviews/' + encodeURIComponent(state.id))
+      .then(function (r) {
+        if (!r.ok) throw new Error('Server returned HTTP ' + r.status + ' when fetching the session.');
+        return r.json();
+      })
+      .then(render)
+      .catch(function (err) {
+        setError($('result-error'), 'Could not fetch results: ' + err.message + '\nThe page will keep retrying. Check that the server is still running.');
+      })
+      .then(function () {
+        if (state.lastStatus !== 'scored' && state.lastStatus !== 'score_failed') {
+          state.pollTimer = setTimeout(poll, 3000);
+        }
+      });
+  }
+
+  var STATUS_TEXT = {
+    in_progress: 'Call in progress or just ended. Waiting for Tavus to send the transcript…',
+    ended_by_user: 'Call ended. Waiting for Tavus to send the transcript (usually under a minute)…',
+    ended: 'Call ended. Waiting for Tavus to send the transcript (usually under a minute)…',
+    scoring: 'Transcript received. Grading against the rubric…',
+    scored: '',
+    score_failed: 'Transcript received, but grading failed. The transcript is below.',
+    transcript_only: 'Transcript received. Scoring is off (ANTHROPIC_API_KEY not set on the server).'
+  };
+
+  function render(s) {
+    state.lastStatus = s.status;
+    var extra = '';
+    if (!s.callbackUrl) extra = ' — PUBLIC_URL is not set on the server, so Tavus cannot deliver the transcript. Set it and restart to enable scoring.';
+    $('result-status').textContent = 'Status: ' + s.status + '. ' + (STATUS_TEXT[s.status] || '') + (s.shutdownReason ? ' Call ended because: ' + s.shutdownReason + '.' : '') + extra;
+    $('raw').textContent = JSON.stringify(s, null, 2);
+
+    if (s.transcript && s.transcript.length) {
+      $('transcript-block').classList.remove('hide');
+      $('transcript').innerHTML = s.transcript
+        .filter(function (t) { return t && (t.role === 'user' || t.role === 'assistant'); })
+        .map(function (t) {
+          var text = String(t.content || '');
+          var vi = text.indexOf('VISUAL_SCENE:'); if (vi !== -1) text = text.slice(0, vi);
+          text = text.replace(/^\s*USER_SPEECH:\s*/i, '').trim();
+          if (!text) return '';
+          return '<p class="t"><span class="who">' + (t.role === 'assistant' ? 'Officer' : 'You') + ':</span> ' + esc(text) + '</p>';
+        }).join('') || '<p class="muted">The transcript was empty.</p>';
+    }
+
+    if (s.status === 'score_failed') {
+      setError($('result-error'), 'Grading failed: ' + (s.scoreError || 'unknown error') + '\nThe transcript is preserved. Check ANTHROPIC_API_KEY and the server terminal, then you can re-run scoring later.');
+    }
+
+    if (s.status === 'scored' && s.score && s.score.dimensions) {
+      var sc = s.score;
+      $('score-block').classList.remove('hide');
+      var verdictText = { likely_approved: 'Likely approved', borderline: 'Borderline', likely_214b: 'Likely refused under 214(b)' }[sc.verdict] || sc.verdict;
+      $('verdict').textContent = verdictText + ' — overall ' + sc.overall + ' / 5';
+      $('score-meta').textContent = 'Rubric ' + sc.rubricVersion + ' · model ' + (sc.servedBy || sc.model) + ' · ' + sc.turns + ' turns';
+      $('dims').innerHTML = Object.keys(sc.dimensions).map(function (k) {
+        var d = sc.dimensions[k];
+        return '<tr><th>' + esc(k.replace(/_/g, ' ')) + '</th><td class="score">' + esc(d.score) + ' / 5</td><td>' + esc(d.why) + '</td></tr>';
+      }).join('');
+      $('unresolved').innerHTML = (sc.unresolved_flags && sc.unresolved_flags.length)
+        ? sc.unresolved_flags.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('')
+        : '<li class="muted">None — every pressure point was addressed.</li>';
+      $('fixes').innerHTML = (sc.fix_these && sc.fix_these.length)
+        ? sc.fix_these.map(function (f) {
+            return '<div class="fix"><p class="q">' + esc(f.question) + '</p>' +
+              '<p><span class="lbl">You said:</span> ' + esc(f.they_said) + '</p>' +
+              '<p><span class="lbl">Problem:</span> ' + esc(f.problem) + '</p>' +
+              '<p><span class="lbl">Say instead:</span> ' + esc(f.better_answer) + '</p></div>';
+          }).join('')
+        : '<p class="muted">Nothing flagged.</p>';
+    }
+  }
+
+  // ---- 3. result -> form -------------------------------------------------
+  $('again').addEventListener('click', function () {
+    if (state.pollTimer) clearTimeout(state.pollTimer);
+    state = { id: null, pollTimer: null, lastStatus: null };
+    show('form');
+  });
+
+  // Deep link: /?id=<conversation_id> jumps straight to results (handy after a restart).
+  var qid = new URLSearchParams(location.search).get('id');
+  if (qid) { state.id = qid; startResult(); }
+})();
+</script>
+</body>
+</html>
